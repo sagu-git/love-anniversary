@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Special Puzzle ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== Body ===== */
+body{
+  margin:0;
+  height:100vh;
+  width:100vw;
+  overflow:hidden;
+  font-family:'Segoe Script', cursive;
+  background: radial-gradient(circle at top, #3a1c71, #000);
+  color: #ffd6ec;
+}
+
+/* ===== Rain Emoji ===== */
+.rain-item{
+  position:fixed;
+  top:-10vh;
+  font-size:26px;
+  pointer-events:none;
+  animation:fall linear forwards;
+  z-index:1;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* ===== Start Page Heart ===== */
+#startPage{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:30vw;
+  height:28vw;
+  max-width:400px;
+  max-height:380px;
+  transform:translate(-50%,-50%);
+  animation:beat 1.2s infinite;
+  z-index:10;
+}
+
+#startPage::before,
+#startPage::after{
+  content:"";
+  position:absolute;
+  width:50%;
+  height:100%;
+  background:#ff2d55;
+  border-radius:120px 120px 0 0;
+  top:0;
+  z-index:-1;
+}
+
+#startPage::before{
+  left:50%;
+  transform:rotate(-45deg);
+  transform-origin:0 100%;
+}
+
+#startPage::after{
+  left:0;
+  transform:rotate(45deg);
+  transform-origin:100% 100%;
+}
+
+/* Heartbeat Animation */
+@keyframes beat{
+  0%,100%{transform:translate(-50%,-50%) scale(1);}
+  50%{transform:translate(-50%,-50%) scale(1.08);}
+}
+
+/* Text Content on Heart */
+.heart-content{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:120%;
+  text-align:center;
+  color:white;
+  z-index:2;
+}
+
+/* Buttons */
+button{
+  background:#fff;
+  color:#ff2d55;
+  border:none;
+  padding:10px 22px;
+  border-radius:25px;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+/* Quiz & End Box */
+.quiz-box{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:320px;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.option{
+  background:#fff;
+  color:#333;
+  padding:10px;
+  margin:8px 0;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:14px;
+}
+.option:hover{background:#ffe4ea;}
+
+.progress{
+  font-size:13px;
+}
+.bar{
+  width:100%;
+  height:6px;
+  background:#eee;
+  border-radius:10px;
+  overflow:hidden;
+  margin:6px 0 12px;
+}
+.bar-fill{
+  height:100%;
+  width:0%;
+  background:#ff2d55;
+}
+
+.hidden{display:none;}
+
+/* End Page Image & Photo Page */
+.dudu-bubu{
+  width:120px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Heart Card */
+.card{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(255,255,255,0.1);
+    padding:25px 20px;
+    border-radius:16px;
+    width:320px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    z-index:20;
+}
+
+.hearts{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:15px;
+}
+
+.heart{
+    height:90px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer;
+    border-radius:12px;
+    transition:0.3s;
+}
+
+.heart:hover{
+    transform:scale(1.05);
+}
+
+.pink{background:#f7a8b8;}
+.orange{background:#f4b266;}
+.hotpink{background:#ff6fa1;}
+.purple{background:#b59bff;}
+
+/* ===== PHOTO PAGE STYLES ===== */
+#photoPage .heart-content{
+  position:relative; /* scrollable layout */
+  top:0;
+  left:0;
+  transform:none;
+  width:100%;
+  max-width:600px;
+  margin:50px auto;
+  text-align:center;
+  color:white;
+  overflow-y:auto;
+  max-height:90vh;
+  padding:20px;
+  background:rgba(0,0,0,0.2);
+  border-radius:15px;
+}
+
+#photoPage .heart-content p{
+  text-align:left;
+  font-size:15px;
+  line-height:1.5;
+  margin-bottom:20px;
+}
+
+#photoPage .hearts{
+  margin-top:20px;
+  gap:15px;
+  grid-template-columns:1fr 1fr;
+}
+.dudu-bubu{
+  width:260px;   /* Badha diya width */
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- START PAGE -->
+<div id="startPage">
+  <div class="heart-content">
+    <h3>A Special Puzzle ❤️</h3>
+    <p>Just for you</p>
+    <button onclick="showHeartCard()">Start ✨</button>
+  </div>
+</div>
+
+<!-- HEART CARD -->
+<div id="heartCard" class="card hidden">
+    <h2>Why you?</h2>
+    <p>Tap each heart to know</p>
+    <div class="hearts">
+        <div class="heart pink" onclick="show(this,'You make me smile 😊')"></div>
+        <div class="heart orange" onclick="show(this,'You understand me 💛')"></div>
+        <div class="heart hotpink" onclick="show(this,'You make me happy 💖')"></div>
+        <div class="heart purple" onclick="show(this,'You are special 💜')"></div>
+    </div>
+    <button onclick="startQuiz()">Continue</button>
+</div>
+
+<!-- QUIZ PAGE -->
+<div class="quiz-box hidden" id="quizPage">
+  <div class="heart-content">
+    <div class="progress">
+      Question <span id="qNo"></span> of 3
+      <div class="bar"><div class="bar-fill" id="bar"></div></div>
+    </div>
+    <h4 id="question"></h4>
+    <div id="options"></div>
+  </div>
+</div>
+
+<!-- END SURPRISE PAGE -->
+<div class="quiz-box hidden" id="endPage">
+  <div class="heart-content">
+    <h3>Surprise 💕</h3>
+    <p>
+      Every path leads to you ❤️<br>
+      You are my forever answer 🫶
+    </p>
+    <img src="dudu.gif" class="dudu-bubu">
+  </div>
+</div>
+
+<!-- PHOTO PAGE -->
+<div class="quiz-box hidden" id="photoPage">
+  <div class="heart-content">
+    <h3>Our Memories ❤️</h3>
+    <p>
+      Happy Anniversary my love ❤️<br>
+      BABEEEE 😘<br>
+      I still can’t believe it’s been 4 years of us…<br>
+      4 years of love, laughter, madness, comfort, and forever feels 🫶<br>
+      Sometimes words fall short, but my heart knows this— you are my home 🤍<br>
+      Having you means the whole world 🌍 to me.<br>
+      You are my safest place, my peace after chaos, my biggest blessing 💫<br>
+      You didn’t just enter my life, you changed it 🌹<br>
+      "Tum jo aaye zindagi mein, baat ban gayi" 🔥💋<br>
+      Through smiles and tears, ups and downs, I’d still choose you every single time 🥺❤️<br>
+      Because life is simply more beautiful "Agar tum saath ho" 💞🌙<br>
+      Here’s to holding hands tighter, loving deeper, creating endless memories ✨🌈<br>
+      More adventures, more laughs, more you & me forever 💍🌷<br>
+      Among 8 billion people, my heart still whispers only one name— "Tu chahiye" 🦋💖<br>
+      Always yours, Forever us ❤️♾️ 🫶
+    </p>
+    <div class="hearts">
+      <img src="love.gif" class="dudu-bubu" alt="You">
+      <img src="partner.JPEG" class="dudu-bubu" alt="Me">
+    </div>
+    <button onclick="playAgain()">Play Again 🔁</button>
+  </div>
+</div>
+
+<!-- Music -->
+<audio id="loveMusic" src="found.mp3" loop></audio>
+
+<script>
+// Quiz Data
+const quiz=[
+ {q:"Where did we first meet?",options:["College 👥","Coffee ☕","Online 💻","School 🏫"],correct:"College 👥",msg:"Wahh Bebo Aap ko Yaad Hai 🫶"},
+ {q:"What do I love most about you?",options:["Smile 😊","Care ❤️","Nature 💫","Everything 💕"],correct:"Everything 💕",msg:"Everything means EVERYTHING 😘"},
+ {q:"Will you always stay with me?",options:["Yes ❤️","Always 🫶","Forever 💍","Till the end 💖"],correct:"Till the end 💖",msg:"Always ❤️"}
+];
+let index=0;
+
+// ===== Start Functions =====
+function showHeartCard(){
+  document.getElementById("startPage").classList.add("hidden");
+  document.getElementById("heartCard").classList.remove("hidden");
+
+  // 🎵 Play song after user click
+  const m = document.getElementById("loveMusic");
+  m.volume = 0.5;
+  m.play().catch(()=>{console.log("Autoplay blocked, user interaction required")});
+}
+
+function startQuiz(){
+  document.getElementById("heartCard").classList.add("hidden");
+  document.getElementById("quizPage").classList.remove("hidden");
+  loadQuestion();
+}
+
+// ===== Quiz Functions =====
+function loadQuestion(){
+ document.getElementById("qNo").innerText = index + 1;
+ document.getElementById("question").innerText = quiz[index].q;
+ document.getElementById("bar").style.width = ((index+1)/quiz.length)*100 + "%";
+ const box = document.getElementById("options");
+ box.innerHTML = "";
+ quiz[index].options.forEach(opt=>{
+  const d = document.createElement("div");
+  d.className = "option";
+  d.innerText = opt;
+  d.onclick = ()=>checkAnswer(d,opt);
+  box.appendChild(d);
+ });
+}
+
+function checkAnswer(el, sel){
+  if(sel === quiz[index].correct){
+    document.querySelectorAll(".option").forEach(o=>o.style.pointerEvents="none");
+    kissRain();
+    el.style.background = "#d4edda";
+    el.innerHTML += `<br><small>${quiz[index].msg}</small>`;
+    setTimeout(()=>{
+      index++;
+      if(index < quiz.length){
+        loadQuestion();
+      } else {
+        document.getElementById("quizPage").classList.add("hidden");
+        document.getElementById("endPage").classList.remove("hidden");
+        setTimeout(()=>{
+          document.getElementById("endPage").classList.add("hidden");
+          document.getElementById("photoPage").classList.remove("hidden");
+        },3000);
+      }
+    },1500);
+  } else{
+    el.style.pointerEvents = "none";
+    el.style.opacity = "0.4";
+    el.style.background = "#f8d7da";
+  }
+}
+
+// ===== Show Heart Text =====
+function show(el,text){
+  el.innerText = text;
+}
+
+// ===== Play Again =====
+function playAgain(){
+  document.getElementById("photoPage").classList.add("hidden");
+  document.getElementById("startPage").classList.remove("hidden");
+  index = 0;
+  const m = document.getElementById("loveMusic");
+  m.pause();
+  m.currentTime = 0;
+}
+
+// ===== Emoji Rain =====
+const emojis = ["🌸","🌺","🌹","💐","🦋","⭐","✨","🌟","💖","💗","💕","💘","💋","😘","💞"];
+
+function createRain(){
+  const span = document.createElement("span");
+  span.className = "rain-item";
+  span.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+  span.style.left = Math.random()*100 + "vw";
+  span.style.fontSize = Math.random()*25 + 15 + "px";
+  span.style.animationDuration = Math.random()*3 + 3 + "s";
+  document.body.appendChild(span);
+  setTimeout(()=>{span.remove();},6000);
+}
+setInterval(createRain,80);
+
+// ===== Kiss Rain =====
+function kissRain(){
+ for(let i=0;i<25;i++){
+  const k = document.createElement("div");
+  k.className = "rain-item";
+  k.innerText = "💋";
+  k.style.left = Math.random()*100 + "vw";
+  k.style.animationDuration = (Math.random()*2 + 2) + "s";
+  document.body.appendChild(k);
+  setTimeout(()=>k.remove(),5000);
+ }
+}
+
+// ===== Floating Hearts on Photo Page =====
+function floatingHeartsPhoto(){
+  const page = document.getElementById("photoPage");
+  if(page.classList.contains("hidden")) return;
+  const heart = document.createElement("div");
+  heart.className = "rain-item";
+  heart.innerText = "❤️";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.top = Math.random()*100 + "vh";
+  heart.style.fontSize = (Math.random()*24+20) + "px";
+  heart.style.animationDuration = (Math.random()*5+5) + "s";
+  heart.style.opacity = Math.random()*0.8 + 0.2;
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),10000);
+}
+setInterval(floatingHeartsPhoto,400);
+
+</script>
+
+</body>
+</html>
